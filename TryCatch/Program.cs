@@ -4,56 +4,56 @@ CalculatorApp();
 
 void CalculatorApp()
 {
-    // Declare variables and initalise them to 0.
-    int firstNumber = 0;
-    int secondNumber = 0;
-    int result = 0;
-    int choice = 0;
-
-    //Ask for input for first number
-    Console.WriteLine("Type in the first number followed by the Enter key");
-    firstNumber = Convert.ToInt32(Console.ReadLine());
-
-    //Ask for input for second number
-    Console.WriteLine("Type in the second number followed by the Enter key");
-    secondNumber = Convert.ToInt32(Console.ReadLine());
-
-    //Use a loop to make the relevant decision
-    //and perform the maths operation
-    Console.WriteLine("Choose an option from the following list:");
-    Console.WriteLine("1 - Add");
-    Console.WriteLine("2 - Subtract");
-    Console.WriteLine("3 - Divide");
-    Console.WriteLine("4 - Multiply");
-
-    //Convert string to integer
-    choice = Convert.ToInt32(Console.ReadLine());
-
-    //Use IF statement to perform calculation
-    if (choice == 1)
+    try
     {
-        result = firstNumber + secondNumber;
-        Console.WriteLine($"Adding {firstNumber} and {secondNumber} equals {result}");
+        // Prompt the user to enter the first number
+        Console.Write("Enter the first number: ");
+        int firstNumber = Convert.ToInt32(Console.ReadLine());
+
+        // Prompt the user to enter the second number
+        Console.Write("Enter the second number: ");
+        int secondNumber = Convert.ToInt32(Console.ReadLine());
+
+        // Prompt the user to enter the operation
+        Console.Write("Enter the operation (+, -, *, /): ");
+
+        // Keyboard input is by default of type 'string'
+        // and requires conversion to 'char' to work
+        // with the switch statement
+        char operation = Convert.ToChar(Console.ReadLine());
+        int result = 0;
+
+        // Perform the operation
+        switch (operation)
+        {
+            case '+':
+                result = firstNumber + secondNumber;
+                break;
+            case '-':
+                result = firstNumber - secondNumber;
+                break;
+            case '*':
+                result = firstNumber * secondNumber;
+                break;
+            case '/':
+                result = firstNumber / secondNumber;
+                break;
+            default:
+                Console.WriteLine("Invalid operation.");
+                return;
+        }
+        // Output the result to the user
+        Console.WriteLine($"Result: {result}");
     }
-    else if (choice == 2)
+    catch (Exception ex)
     {
-        result = firstNumber - secondNumber;
-        Console.WriteLine($"Subtracting {firstNumber} from {secondNumber} equals {result}");
+        // Handle the case where the input is not valid
+        // and show the user the error message content.
+        Console.WriteLine($"Error:{ex.Message}. Please enter a valid operation.");
     }
-    else if (choice == 3)
+    finally
     {
-        result = firstNumber / secondNumber;
-        Console.WriteLine($"Dividing {firstNumber} by {secondNumber} equals {result}");
+        //This block runs no matter what
+        Console.WriteLine("Operation Completed.");
     }
-    else if (choice == 4)
-    {
-        result = firstNumber * secondNumber;
-        Console.WriteLine($"Multiplying {firstNumber} and {secondNumber} equals {result}");
-    }
-    else
-    {
-        Console.WriteLine("You did not select a valid number between 1-4");
-    }
-    //Output answer
-    Console.WriteLine("The result is ", result);
 }
